@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rethink Foods — FY2025-26 Wrapped</title>
+
+<!-- ── Open Graph (WhatsApp / LinkedIn / Twitter preview) ── -->
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="Rethink Foods · FY 2025–26 Wrapped">
+<meta property="og:description" content="17 months. 4 kitchens. 42,160 orders. ₹1.3Cr revenue. Here's everything we built.">
+<meta property="og:image"       content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/og-image.png">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url"         content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/">
+<meta name="twitter:card"       content="summary_large_image">
+<meta name="twitter:title"      content="Rethink Foods · FY 2025–26 Wrapped">
+<meta name="twitter:description"content="17 months. 4 kitchens. 42,160 orders. ₹1.3Cr revenue.">
+<meta name="twitter:image"      content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/og-image.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#6c63ff;--green:#22c55e;--yellow:#f59e0b;--pink:#f472b6;--blue:#60a5fa;--orange:#fb923c;--bg:#080810;--card:#111118}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+
+/* Slides */
+.slide{min-height:100vh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;scroll-snap-align:start;position:relative;overflow:hidden}
+
+/* Nav */
+.nav-dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:100}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s}
+.nav-dot.active{background:#fff;transform:scale(1.5)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#6c63ff,#f472b6);z-index:100;transition:width .4s}
+
+/* Music button */
+.music-btn{position:fixed;bottom:24px;right:24px;z-index:200;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;transition:all .3s;backdrop-filter:blur(10px)}
+.music-btn:hover{background:rgba(255,255,255,.15);transform:scale(1.05)}
+.music-btn.playing{background:rgba(108,99,255,.3);border-color:rgba(108,99,255,.6)}
+.music-eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.music-eq span{width:3px;background:#fff;border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
+.music-eq span:nth-child(1){height:6px;animation-delay:.0s}
+.music-eq span:nth-child(2){height:14px;animation-delay:.2s}
+.music-eq span:nth-child(3){height:8px;animation-delay:.4s}
+.music-eq span:nth-child(4){height:12px;animation-delay:.1s}
+@keyframes eq{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+
+/* Typography */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.45;margin-bottom:14px}
+.hero-num{font-size:clamp(56px,14vw,130px);font-weight:900;line-height:1;letter-spacing:-3px}
+.hero-label{font-size:clamp(15px,2.5vw,21px);font-weight:400;opacity:.6;margin-top:12px;max-width:540px;text-align:center;line-height:1.65}
+.grad-purple{background:linear-gradient(135deg,#a78bfa,#6c63ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad-green{background:linear-gradient(135deg,#4ade80,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad-yellow{background:linear-gradient(135deg,#fde68a,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad-pink{background:linear-gradient(135deg,#f9a8d4,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad-blue{background:linear-gradient(135deg,#93c5fd,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad-fire{background:linear-gradient(135deg,#fbbf24,#f97316,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad-multi{background:linear-gradient(135deg,#a78bfa,#f472b6,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* Blob */
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.11;pointer-events:none}
+
+/* Cards */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;width:100%;max-width:880px;margin-top:30px}
+.stat-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;text-align:center}
+.stat-card .num{font-size:34px;font-weight:800;line-height:1.1}
+.stat-card .lbl{font-size:10px;opacity:.45;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+.stat-card .sub{font-size:11px;opacity:.35;margin-top:4px;line-height:1.4}
+
+/* Timeline */
+.timeline{display:flex;flex-direction:column;width:100%;max-width:660px;margin-top:28px;position:relative}
+.timeline::before{content:'';position:absolute;left:27px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#6c63ff,#f472b6,#22c55e,#f59e0b);opacity:.25}
+.tl-item{display:flex;align-items:flex-start;gap:18px;padding:18px 0;position:relative}
+.tl-dot{width:56px;height:56px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;border:1.5px solid;position:relative;z-index:1;background:var(--bg)}
+.tl-content{flex:1;padding-top:6px}
+.tl-date{font-size:10px;opacity:.35;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.tl-title{font-size:20px;font-weight:800;margin-bottom:3px}
+.tl-desc{font-size:12px;opacity:.45;line-height:1.5}
+.tl-badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;margin-top:6px}
+
+/* Records */
+.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;max-width:880px;width:100%;margin-top:24px}
+.record-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:22px;text-align:center}
+.record-card .medal{font-size:26px;margin-bottom:10px}
+.record-card .rec-label{font-size:10px;opacity:.4;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.record-card .rec-num{font-size:30px;font-weight:800;line-height:1.1}
+.record-card .rec-sub{font-size:11px;opacity:.4;margin-top:6px;line-height:1.4}
+
+/* Bars */
+.bar-list{width:100%;max-width:680px;margin-top:24px}
+.bar-row{margin-bottom:16px}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar-label .name{font-weight:600}
+.bar-label .val{opacity:.45}
+.bar-track{height:8px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.4s cubic-bezier(.4,0,.2,1);width:0}
+
+/* Loc list */
+.loc-list{width:100%;max-width:680px;margin-top:20px}
+.loc-row{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.loc-row:last-child{border-bottom:none}
+.loc-rank{font-size:12px;opacity:.25;width:26px}
+.loc-name{font-size:15px;font-weight:600;flex:1}
+.loc-val{font-size:12px;opacity:.45;min-width:80px;text-align:right}
+.loc-bar-mini{width:70px;height:4px;background:rgba(255,255,255,.07);border-radius:2px;margin-left:12px;overflow:hidden}
+.loc-bar-mini-fill{height:100%;border-radius:2px;transition:width 1.2s ease .3s;width:0}
+
+/* Message */
+.msg-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:28px 32px;max-width:660px;text-align:center}
+.msg-card .quote{font-size:clamp(14px,2vw,18px);font-weight:300;line-height:1.7;opacity:.82}
+
+/* Animations */
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-in-delay-1{transition-delay:.15s}
+.fade-in-delay-2{transition-delay:.3s}
+.fade-in-delay-3{transition-delay:.45s}
+.fade-in-delay-4{transition-delay:.6s}
+.scroll-hint{position:absolute;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.25;animation:bounce 2.2s infinite;font-size:10px;letter-spacing:.12em}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* Slide BGs */
+#s0{background:radial-gradient(ellipse at 80% 20%,rgba(108,99,255,.18) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(244,114,182,.12) 0%,transparent 60%),var(--bg)}
+#s1{background:radial-gradient(ellipse at 15% 50%,rgba(108,99,255,.13) 0%,transparent 55%),var(--bg)}
+#s2{background:radial-gradient(ellipse at 85% 30%,rgba(34,197,94,.1) 0%,transparent 55%),var(--bg)}
+#s3{background:var(--bg)}
+#s4{background:radial-gradient(ellipse at 50% 15%,rgba(251,146,60,.09) 0%,transparent 55%),var(--bg)}
+#s5{background:radial-gradient(ellipse at 15% 85%,rgba(244,114,182,.1) 0%,transparent 55%),var(--bg)}
+#s6{background:var(--bg)}
+#s7{background:radial-gradient(ellipse at 75% 60%,rgba(96,165,250,.08) 0%,transparent 55%),var(--bg)}
+#s8{background:var(--bg)}
+#s9{background:radial-gradient(ellipse at 50% 50%,rgba(108,99,255,.16) 0%,transparent 65%),var(--bg)}
+
+.brand-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 17px;border-radius:30px;font-size:13px;font-weight:700;border:1.5px solid}
+
+@media(max-width:600px){.stat-grid{grid-template-columns:1fr 1fr}.record-grid{grid-template-columns:1fr 1fr}.tl-dot{width:42px;height:42px;font-size:14px}.timeline::before{left:20px}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress-bar" style="width:0%"></div>
+<nav class="nav-dots" id="nav-dots"></nav>
+
+<!-- Music button -->
+<button class="music-btn" id="music-btn" onclick="toggleMusic()" title="Play background music">🎵</button>
+
+<!-- Hidden audio — lo-fi/ambient instrumental from free source -->
+<audio id="bg-music" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_d1718ab41b.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ══ S0: HERO ══ -->
+<section class="slide" id="s0">
+  <div style="text-align:center;position:relative;z-index:1">
+    <div class="fade-in eyebrow">Rethink Foods · FY 2025–26</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(52px,12vw,110px);font-weight:900;line-height:.95;letter-spacing:-3px;margin:10px 0 0">
+      <span class="grad-multi">Year</span><br>Wrapped
+    </div>
+    <div class="fade-in fade-in-delay-2" style="font-size:clamp(15px,2.5vw,20px);opacity:.55;margin-top:16px;line-height:1.6">
+      17 months. 4 kitchens. 3 brands.<br>One mission — make protein delicious.
+    </div>
+    <div class="fade-in fade-in-delay-3" style="display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap">
+      <span class="brand-pill" style="color:#a78bfa;border-color:rgba(108,99,255,.35)">⚡ TOP</span>
+      <span class="brand-pill" style="color:#4ade80;border-color:rgba(34,197,94,.35)">🥤 FytBlend</span>
+      <span class="brand-pill" style="color:#fde68a;border-color:rgba(245,158,11,.35)">🌯 Foldit</span>
+    </div>
+    <div class="fade-in fade-in-delay-4" style="margin-top:14px;font-size:11px;opacity:.25">Oct 2024 – Mar 2026</div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><svg width="12" height="18" viewBox="0 0 12 18" fill="none"><rect x="4" y="2" width="4" height="5" rx="2" fill="white" opacity=".5"/><rect x="1" y="1" width="10" height="16" rx="5" stroke="white" stroke-opacity=".25" stroke-width="1.5"/></svg></div>
+</section>
+
+<!-- ══ S1: THE YEAR IN NUMBERS ══ -->
+<section class="slide" id="s1">
+  <div style="text-align:center;max-width:880px;width:100%;position:relative;z-index:1">
+    <div class="fade-in eyebrow">The Year in Numbers</div>
+    <div class="fade-in fade-in-delay-1 hero-num grad-purple">₹1.33Cr</div>
+    <div class="fade-in fade-in-delay-2 hero-label">Revenue generated since the first order left HSR kitchen in October 2024.</div>
+    <div class="fade-in fade-in-delay-3" style="margin-top:8px;font-size:13px;opacity:.35">GMV (full menu price before discounts): <strong style="color:#fde68a;opacity:1">₹1.78Cr</strong> &nbsp;·&nbsp; FY2025-26 alone: ₹1.23Cr</div>
+
+    <div class="stat-grid fade-in fade-in-delay-4">
+      <div class="stat-card">
+        <div class="num grad-green"><span class="counter" data-target="42160" data-format="comma">0</span></div>
+        <div class="lbl">Orders Served</div>
+        <div class="sub">Every single one mattered</div>
+      </div>
+      <div class="stat-card">
+        <div class="num grad-pink"><span class="counter" data-target="14635" data-format="comma">0</span></div>
+        <div class="lbl">Unique Customers</div>
+        <div class="sub">chose protein over junk</div>
+      </div>
+      <div class="stat-card">
+        <div class="num grad-yellow">₹284</div>
+        <div class="lbl">Avg Order Value</div>
+        <div class="sub">₹615 avg lifetime spend</div>
+      </div>
+      <div class="stat-card">
+        <div class="num grad-blue">17</div>
+        <div class="lbl">Months Running</div>
+        <div class="sub">Oct 2024 → Mar 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S2: THEN vs NOW ══ -->
+<section class="slide" id="s2">
+  <div style="text-align:center;position:relative;z-index:1;max-width:780px">
+    <div class="fade-in eyebrow">Then vs Now</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(30px,6vw,54px);font-weight:900;line-height:1.1;margin-bottom:22px">
+      October 2024<br><span style="opacity:.28;font-weight:300;font-size:.6em">vs</span><br>March 2026
+    </div>
+    <div class="fade-in fade-in-delay-2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:0 auto">
+      <div class="stat-card" style="border-color:rgba(255,255,255,.05)">
+        <div style="font-size:10px;opacity:.28;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">Month 1 · HSR only</div>
+        <div class="num" style="font-size:26px;opacity:.45">~₹50k</div>
+        <div class="lbl">Revenue</div>
+        <div style="margin-top:8px;font-size:11px;opacity:.28">1 location · 1 brand<br>~150 orders</div>
+      </div>
+      <div class="stat-card" style="border-color:rgba(108,99,255,.28);background:rgba(108,99,255,.05)">
+        <div style="font-size:10px;opacity:.45;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">Month 17 · 4 locations</div>
+        <div class="num grad-purple" style="font-size:26px">₹21.4L</div>
+        <div class="lbl">Revenue (March Final)</div>
+        <div style="margin-top:8px;font-size:11px;opacity:.45">4 kitchens · 3 brands<br>7,644 orders</div>
+      </div>
+    </div>
+    <div class="fade-in fade-in-delay-3" style="margin-top:28px">
+      <div style="font-size:clamp(52px,11vw,92px);font-weight:900;letter-spacing:-2px" class="grad-green">+1,008%</div>
+      <div style="font-size:14px;opacity:.4;margin-top:6px">FY25-26 revenue vs FY24-25 · ₹1.17Cr vs ₹10.9L</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S3: EXPANSION ══ -->
+<section class="slide" id="s3">
+  <div style="max-width:680px;width:100%;position:relative;z-index:1">
+    <div class="fade-in eyebrow" style="text-align:center">The Expansion Story</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(28px,5vw,44px);font-weight:900;text-align:center;margin-bottom:6px">
+      From <span class="grad-purple">1</span> kitchen to <span class="grad-multi">4</span>
+    </div>
+    <div class="fade-in fade-in-delay-2 timeline">
+      <div class="tl-item">
+        <div class="tl-dot" style="color:#a78bfa;border-color:rgba(108,99,255,.35)">🔵</div>
+        <div class="tl-content">
+          <div class="tl-date">October 2024</div>
+          <div class="tl-title" style="color:#a78bfa">HSR Layout</div>
+          <div class="tl-desc">Somasundarapalya Main Rd · Where it all began. Now past <strong style="color:#fff">25,000 orders</strong> — our most mature kitchen.</div>
+          <span class="tl-badge" style="background:rgba(108,99,255,.14);color:#a78bfa">25,881 total orders · 17 months old</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="color:#4ade80;border-color:rgba(34,197,94,.35)">🟢</div>
+        <div class="tl-content">
+          <div class="tl-date">April 2025</div>
+          <div class="tl-title" style="color:#4ade80">Marathahalli</div>
+          <div class="tl-desc">KKR Enclave, Munnekolala · Fastest ramp in the portfolio. At Month 3, it was already 46% ahead of where HSR was.</div>
+          <span class="tl-badge" style="background:rgba(34,197,94,.14);color:#4ade80">12,609 orders · +1,552% growth M1→M12</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="color:#fde68a;border-color:rgba(245,158,11,.35)">🟡</div>
+        <div class="tl-content">
+          <div class="tl-date">January 2026</div>
+          <div class="tl-title" style="color:#fde68a">BTM Layout</div>
+          <div class="tl-desc">29th Main Rd, Stage 2 · Growing +44% week-on-week. South Bengaluru's newest protein kitchen.</div>
+          <span class="tl-badge" style="background:rgba(245,158,11,.14);color:#fde68a">1,567+ orders · still ramping</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="color:#f9a8d4;border-color:rgba(244,114,182,.35)">🩷</div>
+        <div class="tl-content">
+          <div class="tl-date">January 2026</div>
+          <div class="tl-title" style="color:#f9a8d4">Indiranagar</div>
+          <div class="tl-desc">100 Feet Rd, Sarvagnanagar · Premium corridor. Building brand in the city's restaurant capital.</div>
+          <span class="tl-badge" style="background:rgba(244,114,182,.14);color:#f9a8d4">2,103+ orders · 3 months old</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S4: RECORDS ══ -->
+<section class="slide" id="s4">
+  <div style="text-align:center;max-width:880px;width:100%;position:relative;z-index:1">
+    <div class="fade-in eyebrow">Record-Breaking Moments</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(28px,5vw,46px);font-weight:900;margin-bottom:6px">
+      Days you'll <span class="grad-fire">never forget</span>
+    </div>
+    <div class="record-grid fade-in fade-in-delay-2" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+
+      <!-- Best single day — UPDATE with exact values from dashboard -->
+      <div class="record-card" style="border-color:rgba(251,191,36,.35);background:linear-gradient(135deg,rgba(251,191,36,.08),rgba(251,146,60,.04));position:relative">
+        <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(251,191,36,.2);color:#fde68a;padding:2px 7px;border-radius:8px;font-weight:700;letter-spacing:.05em">ALL TIME</div>
+        <div class="medal">🏆</div>
+        <div class="rec-label">Best Single Day</div>
+        <div class="rec-num grad-yellow" id="best-day-rev">₹1,12,624</div>
+        <div class="rec-sub" id="best-day-detail">All 4 locations combined<br>Our highest revenue day</div>
+        <div style="margin-top:10px;font-size:11px;color:#fde68a;font-weight:700" id="best-day-date">Sunday · 22 Mar 2026</div>
+      </div>
+
+      <!-- Best single week — confirmed from WoW screenshot Mar 22-28 -->
+      <div class="record-card" style="border-color:rgba(108,99,255,.3);background:linear-gradient(135deg,rgba(108,99,255,.08),rgba(168,139,250,.04));position:relative">
+        <div style="position:absolute;top:10px;right:10px;font-size:9px;background:rgba(108,99,255,.25);color:#a78bfa;padding:2px 7px;border-radius:8px;font-weight:700;letter-spacing:.05em">RECORD</div>
+        <div class="medal">📅</div>
+        <div class="rec-label">Best Single Week</div>
+        <div class="rec-num grad-purple">₹5.99L</div>
+        <div class="rec-sub">2,149 orders<br>22–28 Mar 2026</div>
+      </div>
+
+      <div class="record-card" style="border-color:rgba(34,197,94,.18);background:rgba(34,197,94,.04)">
+        <div class="medal">📆</div>
+        <div class="rec-label">Best Month</div>
+        <div class="rec-num grad-green">₹21.4L</div>
+        <div class="rec-sub">March 2026 — Final<br>7,644 orders</div>
+      </div>
+
+      <div class="record-card" style="border-color:rgba(244,114,182,.18);background:rgba(244,114,182,.04)">
+        <div class="medal">⚡</div>
+        <div class="rec-label">HSR Milestone</div>
+        <div class="rec-num grad-pink">25,000</div>
+        <div class="rec-sub">Orders at our first kitchen<br>25,881 and counting</div>
+      </div>
+
+      <div class="record-card" style="border-color:rgba(96,165,250,.18);background:rgba(96,165,250,.04)">
+        <div class="medal">📈</div>
+        <div class="rec-label">FY Growth</div>
+        <div class="rec-num grad-blue">+1,024%</div>
+        <div class="rec-sub">FY25-26 vs FY24-25<br>₹1.23Cr vs ₹10.9L</div>
+      </div>
+
+      <div class="record-card" style="border-color:rgba(251,146,60,.18);background:rgba(251,146,60,.04)">
+        <div class="medal">🔥</div>
+        <div class="rec-label">Marathahalli Ramp</div>
+        <div class="rec-num grad-fire">+1,552%</div>
+        <div class="rec-sub">Month 1 → Month 12<br>Fastest kitchen ramp</div>
+      </div>
+
+    </div>
+    <!-- ↑ Best Day: open dashboard → Investor View → The Numbers → copy "Best Day" card values, then update best-day-rev and best-day-detail above -->
+  </div>
+</section>
+
+<!-- ══ S5: CUSTOMERS ══ -->
+<section class="slide" id="s5">
+  <div style="text-align:center;position:relative;z-index:1;max-width:740px">
+    <div class="fade-in eyebrow">Your People</div>
+    <div class="fade-in fade-in-delay-1 hero-num grad-pink">
+      <span class="counter" data-target="14635" data-format="comma">0</span>
+    </div>
+    <div class="fade-in fade-in-delay-2 hero-label">
+      Customers who trusted you with their meal.<br>14,635 people who chose health over habit.
+    </div>
+    <div class="stat-grid fade-in fade-in-delay-3">
+      <div class="stat-card">
+        <div class="num" style="color:#f9a8d4">28.7%</div>
+        <div class="lbl">Came Back</div>
+        <div class="sub">Industry avg ~15%<br>You're 2× better</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:#f9a8d4">17.6d</div>
+        <div class="lbl">Avg Reorder</div>
+        <div class="sub">days between orders<br>~twice a month</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:#f9a8d4">₹615</div>
+        <div class="lbl">Avg Lifetime Spend</div>
+        <div class="sub">per unique customer<br>realized all-time</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:#f9a8d4">₹284</div>
+        <div class="lbl">Avg Order Value</div>
+        <div class="sub">per order across<br>all platforms</div>
+      </div>
+    </div>
+    <div class="fade-in fade-in-delay-4 msg-card" style="margin-top:22px">
+      <div class="quote" style="font-size:14px">
+        Your most loyal customers come back <strong>every 17 days</strong>.<br>
+        That's not a transaction — that's a routine you built for them.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S6: BRANDS ══ -->
+<section class="slide" id="s6">
+  <div style="max-width:740px;width:100%;position:relative;z-index:1">
+    <div class="fade-in eyebrow" style="text-align:center">The Three Brands</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(28px,5vw,44px);font-weight:900;text-align:center;margin-bottom:28px">
+      One <span class="grad-multi">portfolio</span>
+    </div>
+    <div class="bar-list fade-in fade-in-delay-2">
+      <div style="margin-bottom:28px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span class="brand-pill" style="color:#a78bfa;border-color:rgba(108,99,255,.3);font-size:12px">⚡ TOP — Taste of Protein</span>
+          <span style="font-size:11px;opacity:.35">Flagship · All 4 locations</span>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span class="name">~36,500 orders</span><span class="val">87% of portfolio</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="87" style="background:linear-gradient(90deg,#5b52d6,#a78bfa)"></div></div>
+        </div>
+        <div style="font-size:11px;opacity:.3;margin-top:5px">Tofu Tikka · Tandoori Tempeh Burger · Peri Peri Roll · Rice Bowls</div>
+      </div>
+      <div style="margin-bottom:28px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span class="brand-pill" style="color:#4ade80;border-color:rgba(34,197,94,.3);font-size:12px">🥤 FytBlend — Protein Beverages</span>
+          <span style="font-size:11px;opacity:.35">All 4 locations</span>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span class="name">~4,450 orders</span><span class="val">11% of portfolio</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="11" style="background:linear-gradient(90deg,#15803d,#22c55e)"></div></div>
+        </div>
+        <div style="font-size:11px;opacity:.3;margin-top:5px">Nutella Supreme · Italian Brew Coffee · Peanut Power Boost</div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span class="brand-pill" style="color:#fde68a;border-color:rgba(245,158,11,.3);font-size:12px">🌯 Foldit — Protein Wraps</span>
+          <span style="font-size:11px;opacity:.35">All 4 locations · Newest</span>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span class="name">~1,220 orders</span><span class="val">3% and growing</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="3" style="background:linear-gradient(90deg,#b45309,#f59e0b)"></div></div>
+        </div>
+        <div style="font-size:11px;opacity:.3;margin-top:5px">Tandoori Tofu Signature Wrap · Keema Bulk Roll · Patty Wrap</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S7: BENGALURU ══ -->
+<section class="slide" id="s7">
+  <div style="text-align:center;max-width:780px;width:100%;position:relative;z-index:1">
+    <div class="fade-in eyebrow">Bengaluru Chose You</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(28px,5vw,44px);font-weight:900;margin-bottom:6px">
+      Orders from <span class="grad-blue">45+ localities</span><br>across the city
+    </div>
+    <div class="fade-in fade-in-delay-2" style="font-size:13px;opacity:.35;margin-bottom:18px">From Electronic City to Hebbal — Bengaluru found you</div>
+    <div class="loc-list fade-in fade-in-delay-3">
+      <div class="loc-row">
+        <div class="loc-rank">#1</div>
+        <div class="loc-name">HSR Layout</div>
+        <div class="loc-val">3,334 orders</div>
+        <div class="loc-bar-mini"><div class="loc-bar-mini-fill" data-width="100" style="background:#6c63ff"></div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-rank">#2</div>
+        <div class="loc-name">Bellandur</div>
+        <div class="loc-val">1,399 orders</div>
+        <div class="loc-bar-mini"><div class="loc-bar-mini-fill" data-width="42" style="background:#60a5fa"></div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-rank">#3</div>
+        <div class="loc-name">Whitefield</div>
+        <div class="loc-val">705 orders</div>
+        <div class="loc-bar-mini"><div class="loc-bar-mini-fill" data-width="21" style="background:#4ade80"></div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-rank">#4</div>
+        <div class="loc-name">Electronic City</div>
+        <div class="loc-val">627 orders</div>
+        <div class="loc-bar-mini"><div class="loc-bar-mini-fill" data-width="19" style="background:#f59e0b"></div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-rank">#5</div>
+        <div class="loc-name">Koramangala</div>
+        <div class="loc-val">480 orders</div>
+        <div class="loc-bar-mini"><div class="loc-bar-mini-fill" data-width="14" style="background:#f472b6"></div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-rank">#6</div>
+        <div class="loc-name">Marathahalli</div>
+        <div class="loc-val">444 orders</div>
+        <div class="loc-bar-mini"><div class="loc-bar-mini-fill" data-width="13" style="background:#22c55e"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S8: MENU MOMENTS ══ -->
+<section class="slide" id="s8">
+  <div style="text-align:center;max-width:820px;width:100%;position:relative;z-index:1">
+    <div class="fade-in eyebrow">Menu Moments</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(28px,5vw,44px);font-weight:900;margin-bottom:22px">
+      What <span class="grad-yellow">Bengaluru ordered</span>
+    </div>
+    <div class="stat-grid fade-in fade-in-delay-2">
+      <div class="stat-card" style="border-color:rgba(251,191,36,.2);grid-column:span 2">
+        <div style="font-size:30px;margin-bottom:8px">🥇</div>
+        <div class="num grad-yellow" style="font-size:18px">Tofu Tikka Sandwich</div>
+        <div class="lbl" style="margin-top:8px">Most ordered item · every location · every month</div>
+        <div class="sub">The item that defines TOP. Ordered in every city zone.</div>
+      </div>
+      <div class="stat-card" style="border-color:rgba(34,197,94,.18)">
+        <div style="font-size:28px;margin-bottom:6px">🥤</div>
+        <div class="num" style="font-size:16px;color:#4ade80">Nutella Supreme Thickshake</div>
+        <div class="lbl" style="margin-top:6px">FytBlend's bestseller</div>
+        <div class="sub">₹149 flash price · Customers reorder this more than any other FB item</div>
+      </div>
+      <div class="stat-card" style="border-color:rgba(251,146,60,.18)">
+        <div style="font-size:28px;margin-bottom:6px">🍔</div>
+        <div class="num" style="font-size:16px;color:#fb923c">Tandoori Tempeh Burger</div>
+        <div class="lbl" style="margin-top:6px">TOP's #2 hero item</div>
+        <div class="sub">Flash sale champion · ₹179 · converts new customers fastest</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:6px">🌅</div>
+        <div class="num" style="font-size:22px;color:#a78bfa">Dinner</div>
+        <div class="lbl">Peak slot</div>
+        <div class="sub">7–10pm drives<br>~40% of all orders</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:6px">📱</div>
+        <div class="num" style="font-size:22px;color:#60a5fa">Zomato</div>
+        <div class="lbl">Top platform</div>
+        <div class="sub">Swiggy close second<br>both ~45% each</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:6px">☕</div>
+        <div class="num" style="font-size:15px;color:#4ade80">Italian Brew Coffee</div>
+        <div class="lbl">Surprise breakout</div>
+        <div class="sub">FytBlend · ₹125 flash<br>growing fast in all locations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ S9: ROAD AHEAD ══ -->
+<section class="slide" id="s9">
+  <div class="blob" style="width:600px;height:600px;background:#6c63ff;top:-250px;left:-200px;opacity:.09"></div>
+  <div class="blob" style="width:500px;height:500px;background:#22c55e;bottom:-200px;right:-100px;opacity:.08"></div>
+  <div style="text-align:center;max-width:740px;position:relative;z-index:1">
+    <div class="fade-in eyebrow">FY 2026–27</div>
+    <div class="fade-in fade-in-delay-1" style="font-size:clamp(34px,7vw,64px);font-weight:900;line-height:1.1;margin-bottom:22px">
+      The best is<br><span class="grad-multi">still ahead</span>
+    </div>
+    <div class="stat-grid fade-in fade-in-delay-2" style="max-width:660px;margin-bottom:22px">
+      <div class="stat-card" style="border-color:rgba(108,99,255,.22);background:rgba(108,99,255,.05)">
+        <div class="num grad-purple">₹2.6Cr+</div>
+        <div class="lbl">FY26-27 Projection</div>
+        <div class="sub">at ₹71.8k/day (Apr)<br>annualised</div>
+      </div>
+      <div class="stat-card" style="border-color:rgba(34,197,94,.22);background:rgba(34,197,94,.05)">
+        <div class="num grad-green">₹71.8k</div>
+        <div class="lbl">Revenue / Day</div>
+        <div class="sub">April run rate<br>+7.1% vs March</div>
+      </div>
+      <div class="stat-card" style="border-color:rgba(244,114,182,.22);background:rgba(244,114,182,.05)">
+        <div class="num grad-pink">264</div>
+        <div class="lbl">Orders / Day</div>
+        <div class="sub">April run rate<br>+7.1% vs March</div>
+      </div>
+    </div>
+    <div class="fade-in fade-in-delay-3 msg-card">
+      <div class="quote">
+        You didn't just build a food brand.<br>
+        You built a <strong>movement</strong> — proving that healthy, high-protein food<br>
+        can be fast, delicious, and affordable in Bengaluru.<br><br>
+        <span style="opacity:.5;font-size:.85em">4 kitchens · 42,160 meals · 14,635 believers · 1 mission</span><br><br>
+        <strong class="grad-multi" style="font-size:1.15em">FY26-27 — target ₹2.6Cr. April already running at ₹71.8k/day. 🚀</strong>
+      </div>
+    </div>
+    <div class="fade-in fade-in-delay-4" style="margin-top:22px;font-size:11px;opacity:.2">
+      Rethink Foods · Data sourced from Petpooja · Built with RF Command Dashboard
+    </div>
+  </div>
+</section>
+
+<script>
+// ── Slides & nav ─────────────────────────────────────────────────────────────
+const slides = document.querySelectorAll('.slide');
+const navDots = document.getElementById('nav-dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'nav-dot';
+  d.onclick = () => slides[i].scrollIntoView({ behavior: 'smooth' });
+  navDots.appendChild(d);
+});
+function updateNav(i) {
+  document.querySelectorAll('.nav-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+  document.getElementById('progress-bar').style.width = ((i+1)/slides.length*100)+'%';
+}
+
+// ── IntersectionObserver ─────────────────────────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+    e.target.querySelectorAll('.bar-fill').forEach(el => el.style.width = el.dataset.width+'%');
+    e.target.querySelectorAll('.loc-bar-mini-fill').forEach(el => {
+      setTimeout(() => el.style.width = el.dataset.width+'%', 350);
+    });
+    e.target.querySelectorAll('.counter').forEach(animateCounter);
+    const idx = [...slides].indexOf(e.target);
+    if (idx >= 0) updateNav(idx);
+  });
+}, { threshold: 0.35 });
+slides.forEach(s => io.observe(s));
+
+// ── Counter ──────────────────────────────────────────────────────────────────
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const fmt    = el.dataset.format;
+  const dur    = 1800;
+  const t0     = performance.now();
+  (function tick(now) {
+    const p = Math.min((now-t0)/dur,1);
+    const v = target * (1 - Math.pow(1-p, 3));
+    el.textContent = fmt === 'comma'
+      ? Math.round(v).toLocaleString('en-IN')
+      : (target % 1 ? v.toFixed(1) : Math.round(v).toLocaleString('en-IN'));
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+// ── Music ─────────────────────────────────────────────────────────────────────
+let isPlaying = false;
+const audio = document.getElementById('bg-music');
+const btn   = document.getElementById('music-btn');
+audio.volume = 0.25;
+
+function toggleMusic() {
+  if (isPlaying) {
+    audio.pause();
+    btn.innerHTML = '🎵';
+    btn.classList.remove('playing');
+    isPlaying = false;
+  } else {
+    audio.play().then(() => {
+      btn.innerHTML = `<div class="music-eq"><span></span><span></span><span></span><span></span></div>`;
+      btn.classList.add('playing');
+      isPlaying = true;
+    }).catch(() => {
+      btn.innerHTML = '🔇';
+      setTimeout(() => btn.innerHTML = '🎵', 1500);
+    });
+  }
+}
+
+// Init first slide
+updateNav(0);
+setTimeout(() => document.querySelectorAll('#s0 .fade-in').forEach(el => el.classList.add('visible')), 80);
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    const cur = [...slides].findIndex(s => s.getBoundingClientRect().top >= -10);
+    if (cur < slides.length - 1) slides[cur+1].scrollIntoView({ behavior: 'smooth' });
+  }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    const cur = [...slides].findIndex(s => s.getBoundingClientRect().top >= -10);
+    if (cur > 0) slides[cur-1].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+</script>
+</body>
+</html>
